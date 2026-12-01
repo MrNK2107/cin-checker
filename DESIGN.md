@@ -63,8 +63,8 @@ Laptop                                         Phone
 ```
 
 - The input stays in view (sticky) on a laptop while a long result list scrolls.
-- Results are a **ruled list, like a register**: line numbers in the margin, a coloured left rule on
-  invalid (red) and to-check (ochre) rows, so problems stand out when scanning 500 lines.
+- Results are a **ruled list, like a register**: line numbers in the margin, and a faint wash of red on
+  invalid rows and ochre on to-check rows, so problems stand out when scanning 500 lines.
 - **Errors appear without a click.** Only the box breakdown is behind "Show each part".
 - **Counts are the filters.** "Invalid 4" both reports and filters, so there is no separate summary.
   Empty filters are disabled, not hidden, so the bar does not jump.
@@ -88,3 +88,4 @@ Laptop                                         Phone
 | A "Check" button | Checking as you type is instant at 500 lines; a button is a step with no benefit |
 | `content-visibility: auto` for long lists | Rows painted blank until scrolled to |
 | Hiding empty filters | The bar jumped as you typed |
+| A thick coloured left border on problem rows | A stock pattern of generated UIs; the faint row wash marks the same rows without it |

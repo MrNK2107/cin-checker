@@ -65,7 +65,8 @@
 .notice {
   margin-bottom: var(--space-4);
   padding: var(--space-3) var(--space-4);
-  border-left: 3px solid var(--warning);
+  border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+  border-radius: var(--radius);
   background: var(--warning-tint);
   font-size: var(--text-sm);
 }
@@ -81,15 +82,15 @@
 .row {
   padding: var(--space-4) 0 var(--space-4) var(--space-3);
   border-bottom: 1px solid var(--rule);
-  border-left: 3px solid transparent;
 }
 
+/* Problem rows get a faint wash of their verdict colour, so they stand out when scanning a long list. */
 .row-invalid {
-  border-left-color: var(--invalid);
+  background: color-mix(in srgb, var(--invalid-tint) 55%, transparent);
 }
 
 .row-warning {
-  border-left-color: var(--warning);
+  background: color-mix(in srgb, var(--warning-tint) 55%, transparent);
 }
 
 .row-head {
@@ -124,30 +125,31 @@
   width: 1.15em;
   height: 1.15em;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--verdict);
+  color: var(--surface);
   font-size: 0.85em;
   line-height: 1;
 }
 
+.verdict {
+  color: var(--verdict);
+}
+
+/* The mark is a filled circle in the verdict colour with the glyph knocked out in the surface colour.
+   Its fill is a variable, not currentColor: the glyph's own colour would otherwise be the fill too. */
 .verdict-valid {
-  color: var(--valid);
+  --verdict: var(--valid);
   background: var(--valid-tint);
 }
 
 .verdict-warning {
-  color: var(--warning);
+  --verdict: var(--warning);
   background: var(--warning-tint);
 }
 
 .verdict-invalid {
-  color: var(--invalid);
+  --verdict: var(--invalid);
   background: var(--invalid-tint);
-}
-
-.verdict-valid .verdict-mark,
-.verdict-warning .verdict-mark,
-.verdict-invalid .verdict-mark {
-  color: var(--surface);
 }
 
 /* The identifier: monospace, each segment underlined in its own colour. */
