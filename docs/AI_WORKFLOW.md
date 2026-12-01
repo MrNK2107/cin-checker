@@ -34,6 +34,7 @@ the full, unedited Claude Code transcript is submitted alongside the repository.
 | 5 | **Rows painted blank.** `content-visibility: auto`, added for long-list speed, left rows unpainted until scrolled into view; a full-page screenshot showed a blank list after row 10. | Screenshot review. | Removed: 500 rows render fast without it. Recorded in DESIGN.md. |
 | 6 | **Clear skipped by keyboard users.** Clear was enabled only when the debounced check ran, 120 ms after typing. Type and press Tab quickly, and focus jumped past it while it was still disabled. | The Playwright keyboard test. | Controls update on every keystroke; only checking is debounced. |
 | 7 | **Facts misaligned.** In the facts grid each label and value were separate cells, so "Entity" and "Company" landed in different columns. | Screenshot review. | Each label/value pair wrapped in its own block. |
+| 9 | **The example CIN broke mid-number on phones** (`L17110MH1973PLC01` / `9786`), because it was allowed to wrap anywhere. Unit and e2e tests passed: nothing overflowed, it just read badly. | Screenshot of the *deployed* site at phone width. | Font size now follows the screen width so the 21 characters always fit on one line; measured at 320 and 390 px. |
 | 8 | **Missing Node types.** Tests used `node:fs` without `@types/node`; Vitest ran them, so it looked fine. | `tsc` in the build step. | Added `@types/node`. |
 
 ## What was deliberately not delegated to the AI's judgement
