@@ -1,0 +1,110 @@
+/* Design tokens. Every colour, size and font on the page comes from here; see DESIGN.md for the reasoning. */
+:root {
+  color-scheme: light;
+
+  /* Base palette: registry ink on clean paper, with a carbon-copy blue accent. */
+  --ink: #172033;
+  --ink-soft: #4b5568;
+  --ink-faint: #6b7385;
+  --paper: #fbfbf9;
+  --surface: #ffffff;
+  --rule: #dcdfe6;
+  --rule-strong: #b9bfcc;
+  --accent: #2340a8;
+  --accent-ink: #ffffff;
+  --accent-tint: #e8ecfa;
+
+  /* Verdicts, styled after registry stamps. Text colours pass WCAG AA on their tints. */
+  --valid: #1a6b43;
+  --valid-tint: #e5f3ea;
+  --warning: #8a5300;
+  --warning-tint: #fbf0dc;
+  --invalid: #a8221b;
+  --invalid-tint: #fbe7e5;
+
+  /* One hue per CIN segment, used for underlines, box rules and labels. */
+  --seg-listing: #6a4bc4;
+  --seg-industry: #0c727a;
+  --seg-state: #2340a8;
+  --seg-year: #85561c;
+  --seg-type: #9c356c;
+  --seg-number: #4a5567;
+
+  /* Type. Plex Mono is used for identifiers only: its 0 and O, and 1, I and l, are unmistakable. */
+  --font-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-id: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --leading: 1.55;
+
+  /* Spacing on a 4px grid. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius-sm: 4px;
+  --radius: 8px;
+  --focus: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Dark theme: the same roles, re-chosen for contrast on a dark surface rather than inverted. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ink: #e6e9f0;
+    --ink-soft: #b3b9c7;
+    --ink-faint: #8d95a6;
+    --paper: #12161f;
+    --surface: #1a1f2b;
+    --rule: #2c3343;
+    --rule-strong: #434c60;
+    --accent: #8ea6ff;
+    --accent-ink: #0d1430;
+    --accent-tint: #222c4d;
+    --valid: #6fd09b;
+    --valid-tint: #173326;
+    --warning: #f0b45a;
+    --warning-tint: #3a2b12;
+    --invalid: #ff8a80;
+    --invalid-tint: #3d1a19;
+    --seg-listing: #b7a4ff;
+    --seg-industry: #5fd0d6;
+    --seg-state: #8ea6ff;
+    --seg-year: #e3b072;
+    --seg-type: #f08fc0;
+    --seg-number: #aab3c4;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e6e9f0;
+  --ink-soft: #b3b9c7;
+  --ink-faint: #8d95a6;
+  --paper: #12161f;
+  --surface: #1a1f2b;
+  --rule: #2c3343;
+  --rule-strong: #434c60;
+  --accent: #8ea6ff;
+  --accent-ink: #0d1430;
+  --accent-tint: #222c4d;
+  --valid: #6fd09b;
+  --valid-tint: #173326;
+  --warning: #f0b45a;
+  --warning-tint: #3a2b12;
+  --invalid: #ff8a80;
+  --invalid-tint: #3d1a19;
+  --seg-listing: #b7a4ff;
+  --seg-industry: #5fd0d6;
+  --seg-state: #8ea6ff;
+  --seg-year: #e3b072;
+  --seg-type: #f08fc0;
+  --seg-number: #aab3c4;
+}
