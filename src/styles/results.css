@@ -365,11 +365,12 @@
 
 .intro-id {
   font-family: var(--font-id);
-  font-size: var(--text-xl);
+  /* 21 monospace characters must fit on one line down to a 320 px phone, so the size follows the width. */
+  font-size: clamp(1rem, 5.2vw, var(--text-xl));
+  white-space: nowrap;
   font-weight: 500;
   letter-spacing: 0.06em;
   margin-bottom: var(--space-4);
-  overflow-wrap: anywhere;
 }
 
 .intro-foot {
